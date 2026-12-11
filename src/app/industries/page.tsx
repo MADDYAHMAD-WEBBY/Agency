@@ -8,14 +8,14 @@ import SiteFooter from "@/components/ui/site-footer";
 import ConsultationCtaBanner from "@/components/ui/consultation-cta-banner";
 
 export const metadata: Metadata = {
-  title: "Industry-Specific Web & SEO Growth Solutions | MHKMarkedia",
+  title: "Industry-Specific Web & SEO Growth Solutions",
   description:
     "Tailored digital architecture, custom web platforms, and local SEO engines engineered for high-growth industries including Real Estate, Law, Healthcare, E-Commerce, and Contractors.",
   alternates: {
     canonical: "https://mhkmarkedia.com/industries",
   },
   openGraph: {
-    title: "Industry-Specific Web & SEO Growth Solutions | MHKMarkedia",
+    title: "Industry-Specific Web & SEO Growth Solutions",
     description:
       "Explore high-converting websites and local SEO playbooks customized for your vertical, led by CEO M. Hafeez Khan.",
     url: "https://mhkmarkedia.com/industries",

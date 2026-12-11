@@ -31,19 +31,19 @@ function TypewriterSubtitle({ text, delayStart = 850 }: { text: string; delaySta
   const [isComplete, setIsComplete] = useState(false);
 
   useEffect(() => {
-    let interval: NodeJS.Timeout;
+    let interval: NodeJS.Timeout | undefined;
     let i = 0;
-    setDisplayedText("");
-    setIsComplete(false);
 
     const startTimeout = setTimeout(() => {
+      setDisplayedText("");
+      setIsComplete(false);
       interval = setInterval(() => {
         if (i < text.length) {
           setDisplayedText(text.substring(0, i + 1));
           i++;
         } else {
           setIsComplete(true);
-          clearInterval(interval);
+          if (interval) clearInterval(interval);
         }
       }, 28);
     }, delayStart);

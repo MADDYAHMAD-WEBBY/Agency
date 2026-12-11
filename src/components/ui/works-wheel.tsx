@@ -138,6 +138,7 @@ export function WorksWheel({
 
   const turn = React.useRef(0);
   const target = React.useRef(0);
+  const [targetPos, setTargetPos] = React.useState(0);
   const [active, setActive] = React.useState(0);
   const [stage, setStage] = React.useState<Stage>({ w: 0, h: 0 });
 
@@ -300,7 +301,9 @@ export function WorksWheel({
 
   const to = React.useCallback(
     (next: number) => {
-      target.current = clamp(next, 0, last + 1);
+      const clamped = clamp(next, 0, last + 1);
+      target.current = clamped;
+      setTargetPos(clamped);
     },
     [last],
   );
@@ -560,7 +563,7 @@ export function WorksWheel({
           type="button"
           aria-label="Previous project"
           onClick={() => to(Math.max(0, Math.round(target.current) - 1))}
-          disabled={active === 0 && target.current <= 0}
+          disabled={active === 0 && targetPos <= 0}
           className="w-7 h-7 rounded-full flex items-center justify-center text-zinc-600 hover:text-purple-600 hover:bg-purple-50 active:scale-95 transition-all disabled:opacity-30 disabled:pointer-events-none"
         >
           <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
@@ -569,14 +572,14 @@ export function WorksWheel({
         </button>
 
         <span className="text-[0.68rem] font-mono font-semibold text-zinc-700 px-1 select-none">
-          {target.current < 0.5 ? "Ring" : `${active + 1} / ${count}`}
+          {targetPos < 0.5 ? "Ring" : `${active + 1} / ${count}`}
         </span>
 
         <button
           type="button"
           aria-label="Next project"
           onClick={() => to(Math.min(last + 1, Math.round(target.current) + 1))}
-          disabled={target.current >= last + 1}
+          disabled={targetPos >= last + 1}
           className="w-7 h-7 rounded-full flex items-center justify-center text-zinc-600 hover:text-purple-600 hover:bg-purple-50 active:scale-95 transition-all disabled:opacity-30 disabled:pointer-events-none"
         >
           <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">

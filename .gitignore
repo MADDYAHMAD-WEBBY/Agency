@@ -43,3 +43,5 @@ next-env.d.ts
 generate-*.ps1
 convert-*.js
 process-*.js
+download-*.js
+*.zip

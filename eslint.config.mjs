@@ -12,6 +12,11 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Root one-off asset utility scripts & leftover folders:
+    "convert-*.js",
+    "download-*.js",
+    "process-*.js",
+    "temp-app/**",
   ]),
 ]);
 

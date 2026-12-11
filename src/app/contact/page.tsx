@@ -1,7 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, Suspense } from "react";
-import Link from "next/link";
+import React, { useState, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import { motion } from "framer-motion";
 import Header, { NavigationSection } from "@/components/ui/hero-01-utils/header";
@@ -104,19 +103,84 @@ function ContactPageInner() {
   const [isConfirmingSlot, setIsConfirmingSlot] = useState(false);
   const [bookingSuccess, setBookingSuccess] = useState(false);
 
+  const prefill = (() => {
+    if (!(selectedPackage || selectedService || selectedIndustry || selectedScope)) {
+      return {
+        bookingNote: "",
+        msgContent: "",
+        msgService: "Workflow & Business Automation",
+      };
+    }
+
+    let resolvedService = selectedService || "";
+    let resolvedScope = selectedScope || "";
+    const pkgLower = (selectedPackage || "").toLowerCase();
+    const totalStr = selectedTotal || "";
+
+    if (!resolvedService) {
+      if (totalStr.includes("3,299") || totalStr.includes("3299")) {
+        resolvedService = "E-Commerce";
+        if (!resolvedScope) resolvedScope = "Product Hunting, Product Research, Product Sourcing, Product Listing, Listing Optimization, PPC (Advertisement), Account Management";
+      } else if (totalStr.includes("1,999") || totalStr.includes("1999")) {
+        resolvedService = "E-Commerce";
+        if (!resolvedScope) resolvedScope = "Product Hunting, Product Research, Product Sourcing, Product Listing, Listing Optimization, PPC (Advertisement), Account Management";
+      } else if (totalStr.includes("1,899") || totalStr.includes("1899")) {
+        resolvedService = "Web Development";
+        if (!resolvedScope) resolvedScope = "12+ Custom Pages, Custom UI + Smooth Micro-Animations, Advanced SEO + Schema Markup, Direct Booking Engine + CRM Pipeline Sync, 60 Days Post-Launch Support";
+      } else if (totalStr.includes("999")) {
+        resolvedService = "Web Development";
+        if (!resolvedScope) resolvedScope = "6–12 Custom Pages, 100% Fully Custom UI/UX, Advanced Core Web Vitals SEO, Blog System + WhatsApp Chatbot, 30 Days Post-Launch Support";
+      } else if (totalStr.includes("499")) {
+        resolvedService = "Web Development";
+        if (!resolvedScope) resolvedScope = "1–5 Custom Pages, Customized Fast Template, Basic Technical & On-Page SEO, Click-to-Call & Contact Form, 15 Days Post-Launch Support";
+      } else if (totalStr.includes("299") || totalStr.includes("599")) {
+        resolvedService = "Local SEO & Maps";
+        if (!resolvedScope) resolvedScope = "Google Map Pack Strategy, Local Citations Building, Geotagged Posts & Review Automation";
+      } else if (pkgLower.includes("ecom") || pkgLower.includes("store") || pkgLower.includes("tiktok")) {
+        resolvedService = "E-Commerce";
+      } else if (pkgLower.includes("seo") || pkgLower.includes("map")) {
+        resolvedService = "Local SEO & Maps";
+      } else if (pkgLower.includes("web") || pkgLower.includes("landing")) {
+        resolvedService = "Web Development";
+      } else if (pkgLower.includes("ai") || pkgLower.includes("bot")) {
+        resolvedService = "AI Workflows & Bots";
+      } else if (pkgLower.includes("software") || pkgLower.includes("saas")) {
+        resolvedService = "Custom Software / SaaS";
+      }
+    }
+
+    const infoLines: string[] = [];
+    if (resolvedService) infoLines.push(`Project: ${resolvedService}`);
+    if (selectedPackage) infoLines.push(`Package: ${selectedPackage}`);
+    if (resolvedScope) infoLines.push(`Scope: ${resolvedScope}`);
+    if (selectedIndustry) infoLines.push(`Industry: ${selectedIndustry}`);
+    if (selectedTotal) infoLines.push(`Est. Total: ${selectedTotal}`);
+
+    return {
+      bookingNote: [
+        `Hi M. Hafeez, I'm interested in discussing this project:`,
+        ...infoLines.map((line) => `• ${line}`),
+        `Ready for kickoff! Let's discuss the roadmap and timeline.`,
+      ].join("\n"),
+      msgContent:
+        `Hi M. Hafeez,\n\nI would like to get started with this project:\n` +
+        infoLines.map((line) => `• ${line}`).join("\n") +
+        `\n\nPlease send over the onboarding details and kickoff schedule.`,
+      msgService: resolvedService || "Workflow & Business Automation",
+    };
+  })();
+
   // Booking Form Inputs
   const [bookingName, setBookingName] = useState("");
   const [bookingEmail, setBookingEmail] = useState("");
-  const [bookingPhone, setBookingPhone] = useState("");
-  const [bookingNote, setBookingNote] = useState("");
+  const [bookingNote, setBookingNote] = useState(prefill.bookingNote);
 
   // Send Message Form States
   const [msgName, setMsgName] = useState("");
   const [msgEmail, setMsgEmail] = useState("");
-  const [msgPhone, setMsgPhone] = useState("");
-  const [msgService, setMsgService] = useState("Workflow & Business Automation");
+  const [msgService, setMsgService] = useState(prefill.msgService);
   const [msgBudget, setMsgBudget] = useState("$1k - $3k");
-  const [msgContent, setMsgContent] = useState("");
+  const [msgContent, setMsgContent] = useState(prefill.msgContent);
   const [msgSentSuccess, setMsgSentSuccess] = useState(false);
   const [isSubmittingMsg, setIsSubmittingMsg] = useState(false);
   const [msgError, setMsgError] = useState("");
@@ -124,73 +188,6 @@ function ContactPageInner() {
   // Booking Form Submission States
   const [isSubmittingBooking, setIsSubmittingBooking] = useState(false);
   const [bookingError, setBookingError] = useState("");
-
-  useEffect(() => {
-    if (selectedPackage || selectedService || selectedIndustry || selectedScope) {
-      // Resolve Service & Scope if not directly passed in searchParams
-      let resolvedService = selectedService || "";
-      let resolvedScope = selectedScope || "";
-      const pkgLower = (selectedPackage || "").toLowerCase();
-      const totalStr = selectedTotal || "";
-
-      if (!resolvedService) {
-        if (totalStr.includes("3,299") || totalStr.includes("3299")) {
-          resolvedService = "E-Commerce";
-          if (!resolvedScope) resolvedScope = "Product Hunting, Product Research, Product Sourcing, Product Listing, Listing Optimization, PPC (Advertisement), Account Management";
-        } else if (totalStr.includes("1,999") || totalStr.includes("1999")) {
-          resolvedService = "E-Commerce";
-          if (!resolvedScope) resolvedScope = "Product Hunting, Product Research, Product Sourcing, Product Listing, Listing Optimization, PPC (Advertisement), Account Management";
-        } else if (totalStr.includes("1,899") || totalStr.includes("1899")) {
-          resolvedService = "Web Development";
-          if (!resolvedScope) resolvedScope = "12+ Custom Pages, Custom UI + Smooth Micro-Animations, Advanced SEO + Schema Markup, Direct Booking Engine + CRM Pipeline Sync, 60 Days Post-Launch Support";
-        } else if (totalStr.includes("999")) {
-          resolvedService = "Web Development";
-          if (!resolvedScope) resolvedScope = "6–12 Custom Pages, 100% Fully Custom UI/UX, Advanced Core Web Vitals SEO, Blog System + WhatsApp Chatbot, 30 Days Post-Launch Support";
-        } else if (totalStr.includes("499")) {
-          resolvedService = "Web Development";
-          if (!resolvedScope) resolvedScope = "1–5 Custom Pages, Customized Fast Template, Basic Technical & On-Page SEO, Click-to-Call & Contact Form, 15 Days Post-Launch Support";
-        } else if (totalStr.includes("299") || totalStr.includes("599")) {
-          resolvedService = "Local SEO & Maps";
-          if (!resolvedScope) resolvedScope = "Google Map Pack Strategy, Local Citations Building, Geotagged Posts & Review Automation";
-        } else if (pkgLower.includes("ecom") || pkgLower.includes("store")) {
-          resolvedService = "E-Commerce";
-        } else if (pkgLower.includes("seo") || pkgLower.includes("map")) {
-          resolvedService = "Local SEO & Maps";
-        } else if (pkgLower.includes("web") || pkgLower.includes("landing")) {
-          resolvedService = "Web Development";
-        } else if (pkgLower.includes("ai") || pkgLower.includes("bot")) {
-          resolvedService = "AI Workflows & Bots";
-        } else if (pkgLower.includes("software") || pkgLower.includes("saas")) {
-          resolvedService = "Custom Software / SaaS";
-        }
-      }
-
-      const infoLines: string[] = [];
-      if (resolvedService) infoLines.push(`Project: ${resolvedService}`);
-      if (selectedPackage) infoLines.push(`Package: ${selectedPackage}`);
-      if (resolvedScope) infoLines.push(`Scope: ${resolvedScope}`);
-      if (selectedIndustry) infoLines.push(`Industry: ${selectedIndustry}`);
-      if (selectedTotal) infoLines.push(`Est. Total: ${selectedTotal}`);
-
-      const noteText = [
-        `Hi Hamad, I'm interested in discussing this project:`,
-        ...infoLines.map((line) => `• ${line}`),
-        `Ready for kickoff! Let's discuss the roadmap and timeline.`
-      ].join("\n");
-
-      setBookingNote(noteText);
-
-      setMsgContent(
-        `Hi Hamad,\n\nI would like to get started with this project:\n` +
-        infoLines.map((line) => `• ${line}`).join("\n") +
-        `\n\nPlease send over the onboarding details and kickoff schedule.`
-      );
-
-      if (resolvedService) {
-        setMsgService(resolvedService);
-      }
-    }
-  }, [selectedPackage, selectedService, selectedIndustry, selectedTotal, selectedScope]);
 
   // Calendar Navigation
   const currentYear = currentDate.getFullYear();
@@ -239,8 +236,9 @@ function ContactPageInner() {
       }
       setBookingSuccess(true);
       setIsConfirmingSlot(false);
-    } catch (err: any) {
-      setBookingError(err.message || "Failed to send booking request. Please check SMTP credentials.");
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : "Failed to send booking request. Please try again.";
+      setBookingError(msg);
     } finally {
       setIsSubmittingBooking(false);
     }
@@ -268,8 +266,9 @@ function ContactPageInner() {
         throw new Error(data.error || "Failed to send message. Please try again.");
       }
       setMsgSentSuccess(true);
-    } catch (err: any) {
-      setMsgError(err.message || "Failed to send message. Please check SMTP credentials.");
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : "Failed to send message. Please try again.";
+      setMsgError(msg);
     } finally {
       setIsSubmittingMsg(false);
     }

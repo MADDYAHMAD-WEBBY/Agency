@@ -87,12 +87,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
 
   // Dynamic Blog Post routes
-  const blogRoutes: MetadataRoute.Sitemap = BLOG_POSTS.map((post) => ({
-    url: `${baseUrl}/blog/${post.slug}`,
-    lastModified: new Date(post.publishDate || now),
-    changeFrequency: "monthly",
-    priority: 0.75,
-  }));
+  const blogRoutes: MetadataRoute.Sitemap = BLOG_POSTS.map((post) => {
+    const parsed = post.publishDate ? new Date(post.publishDate) : now;
+    const lastModified = isNaN(parsed.getTime()) ? now : parsed;
+    return {
+      url: `${baseUrl}/blog/${post.slug}`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.75,
+    };
+  });
 
   return [
     ...staticRoutes,

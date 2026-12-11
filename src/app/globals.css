@@ -146,9 +146,7 @@ div[class*="idm"],
 [class*="IDM_"],
 [id*="idm_"],
 [class*="idm_"],
-embed[type*="application/x-idm"],
-body > div[style*="position: absolute"][style*="z-index:"],
-body > div[style*="position: fixed"][style*="z-index:"] {
+embed[type*="application/x-idm"] {
   display: none !important;
   opacity: 0 !important;
   pointer-events: none !important;

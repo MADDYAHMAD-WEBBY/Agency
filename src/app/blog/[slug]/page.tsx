@@ -1,7 +1,8 @@
 import React from "react";
 import Link from "next/link";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { BLOG_POSTS, BlogPost } from "@/lib/content-data";
+import { BLOG_POSTS } from "@/lib/content-data";
 import Header, { NavigationSection } from "@/components/ui/hero-01-utils/header";
 import SiteFooter from "@/components/ui/site-footer";
 import ConsultationCtaBanner from "@/components/ui/consultation-cta-banner";
@@ -25,14 +26,14 @@ export async function generateStaticParams() {
   }));
 }
 
-export async function generateMetadata({ params }: PageProps) {
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const post = BLOG_POSTS.find((item) => item.slug === slug);
   if (!post) return {};
 
   const titleMap: Record<string, string> = {
-    "generative-engine-optimization-geo-2026-guide": "2026 Generative Engine Optimization Guide | MHKMarkedia",
-    "why-headless-wordpress-outperforms-monolithic-themes": "Why Headless WordPress Outperforms Themes | MHKMarkedia",
+    "generative-engine-optimization-geo-2026-guide": "2026 Generative Engine Optimization Guide",
+    "why-headless-wordpress-outperforms-monolithic-themes": "Why Headless WordPress Outperforms Themes",
   };
 
   const descMap: Record<string, string> = {
@@ -40,14 +41,35 @@ export async function generateMetadata({ params }: PageProps) {
     "why-headless-wordpress-outperforms-monolithic-themes": "Decoupling WordPress with Next.js frontend unlocks sub-second load speeds, 100/100 Core Web Vitals, and bulletproof cloud security.",
   };
 
-  const title = titleMap[slug] || (post.title.length > 44 ? `${post.title.slice(0, 42)} | MHKMarkedia` : `${post.title} | MHKMarkedia`);
+  const shortTitle = titleMap[slug] || (post.title.length > 52 ? post.title.slice(0, 50) : post.title);
+  const fullTitle = `${shortTitle} | MHKMarkedia`;
   const description = descMap[slug] || (post.excerpt.length > 155 ? `${post.excerpt.slice(0, 150)}.` : post.excerpt);
+  const canonicalUrl = `https://mhkmarkedia.com/blog/${post.slug}`;
 
   return {
-    title,
+    title: shortTitle,
     description,
+    alternates: {
+      canonical: canonicalUrl,
+    },
     openGraph: {
-      title,
+      title: fullTitle,
+      description,
+      url: canonicalUrl,
+      siteName: "MHKMarkedia",
+      type: "article",
+      images: [
+        {
+          url: post.coverImage,
+          width: 1200,
+          height: 630,
+          alt: post.title,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: fullTitle,
       description,
       images: [post.coverImage],
     },
@@ -70,7 +92,7 @@ export default async function BlogDetailPage({ params }: PageProps) {
         "@id": `https://mhkmarkedia.com/blog/${post.slug}#article`,
         "headline": post.title,
         "description": post.excerpt,
-        "image": post.coverImage,
+        "image": post.coverImage.startsWith("http") ? post.coverImage : `https://mhkmarkedia.com${post.coverImage}`,
         "datePublished": post.publishDate,
         "author": {
           "@type": "Person",

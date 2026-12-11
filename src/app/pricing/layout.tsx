@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Transparent Web & SEO Pricing | ROI Calculator | MHKMarkedia",
+  title: "Transparent Web & SEO Pricing | ROI Calculator",
   description:
     "Explore transparent milestone pricing and custom calculators for Next.js web applications, headless WordPress migrations, AI automations, and local SEO services.",
   alternates: {
     canonical: "https://mhkmarkedia.com/pricing",
   },
   openGraph: {
-    title: "Transparent Web & SEO Pricing | ROI Calculator | MHKMarkedia",
+    title: "Transparent Web & SEO Pricing | ROI Calculator",
     description:
       "Calculate project investment for Next.js web applications, headless WordPress, AI workflows, and local SEO with upfront milestone estimates.",
     url: "https://mhkmarkedia.com/pricing",

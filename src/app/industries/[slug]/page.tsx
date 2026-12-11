@@ -32,8 +32,8 @@ export async function generateMetadata({ params }: PageProps) {
   if (!industry) return {};
 
   const cleanTitle = industry.title.replace(/ Growth$/i, "").replace(/ Services$/i, "");
-  const rawTitle = `${cleanTitle} | MHKMarkedia`;
-  const title = rawTitle.length > 60 ? `${cleanTitle.slice(0, 44)} | MHKMarkedia` : rawTitle;
+  const shortTitle = cleanTitle.length > 46 ? cleanTitle.slice(0, 44).trim() : cleanTitle;
+  const fullTitle = `${shortTitle} | MHKMarkedia`;
 
   const rawDesc = industry.description || industry.tagline || "";
   let description = rawDesc;
@@ -47,13 +47,13 @@ export async function generateMetadata({ params }: PageProps) {
   }
 
   return {
-    title,
+    title: shortTitle,
     description,
     alternates: {
       canonical: `https://mhkmarkedia.com/industries/${industry.slug}`,
     },
     openGraph: {
-      title,
+      title: fullTitle,
       description,
       url: `https://mhkmarkedia.com/industries/${industry.slug}`,
       siteName: "MHKMarkedia",
@@ -69,7 +69,7 @@ export async function generateMetadata({ params }: PageProps) {
     },
     twitter: {
       card: "summary_large_image",
-      title,
+      title: fullTitle,
       description,
       images: [industry.coverImage],
     },
@@ -339,7 +339,7 @@ export default async function IndustryDetailPage({ params }: PageProps) {
 
                     {/* Prominent Highlight Line */}
                     <div className="p-4 rounded-xl bg-purple-900/40 border border-purple-500/50 text-center font-mono font-bold text-xs sm:text-sm text-purple-200">
-                      "Platform fees ki jagah apna booking channel banayein."
+                      &quot;Platform fees ki jagah apna booking channel banayein.&quot;
                     </div>
                   </div>
 
@@ -438,7 +438,7 @@ export default async function IndustryDetailPage({ params }: PageProps) {
                     </div>
 
                     <div className="p-4 rounded-xl bg-amber-950/60 border border-amber-500/50 text-center font-mono font-bold text-xs sm:text-sm text-amber-200">
-                      "No more missed calls. No more jobs lost to competitors."
+                      &quot;No more missed calls. No more jobs lost to competitors.&quot;
                     </div>
                   </div>
 
@@ -500,7 +500,7 @@ export default async function IndustryDetailPage({ params }: PageProps) {
                     </h3>
 
                     <p className="text-[14px] text-indigo-200 leading-relaxed">
-                      Targeting homeowners searching "pipe repair near me", "AC repair in [city]", or "24/7 electrician" right when emergency strikes:
+                      Targeting homeowners searching &quot;pipe repair near me&quot;, &quot;AC repair in [city]&quot;, or &quot;24/7 electrician&quot; right when emergency strikes:
                     </p>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-[14px] text-indigo-100">
@@ -604,7 +604,7 @@ export default async function IndustryDetailPage({ params }: PageProps) {
                         <span>💡</span> HONEST ARCHITECTURAL GUIDANCE
                       </div>
                       <p className="text-[14px] text-indigo-100 leading-relaxed">
-                        "Not every store needs headless commerce. We build headless strictly when your brand scale demands it, saving you unnecessary development overhead."
+                        &quot;Not every store needs headless commerce. We build headless strictly when your brand scale demands it, saving you unnecessary development overhead.&quot;
                       </p>
                     </div>
                   </div>
@@ -639,7 +639,7 @@ export default async function IndustryDetailPage({ params }: PageProps) {
                     </div>
 
                     <div className="p-4 rounded-xl bg-emerald-950/60 border border-emerald-500/50 text-center font-mono font-bold text-xs sm:text-sm text-emerald-200">
-                      "Every extra second degrades conversion; we make speed our top architectural priority."
+                      &quot;Every extra second degrades conversion; we make speed our top architectural priority.&quot;
                     </div>
                   </div>
                 </div>
@@ -818,7 +818,7 @@ export default async function IndustryDetailPage({ params }: PageProps) {
                       <div className="p-4 rounded-xl bg-slate-800/90 border border-slate-700 space-y-1.5">
                         <div className="text-xs sm:text-sm font-mono font-bold text-emerald-400 uppercase">LOCAL MAP PACK DOMINANCE</div>
                         <p className="text-[14px] text-slate-300 leading-relaxed">
-                          Top 3 Google Maps optimization for 'advocate in [city]' and 'family lawyer near me' search queries.
+                          Top 3 Google Maps optimization for &apos;advocate in [city]&apos; and &apos;family lawyer near me&apos; search queries.
                         </p>
                       </div>
                       <div className="p-4 rounded-xl bg-slate-800/90 border border-slate-700 space-y-1.5">
@@ -870,7 +870,7 @@ export default async function IndustryDetailPage({ params }: PageProps) {
                         <span>⚖️</span> STRICT LEGAL ADVERTISING ETHICS GUARANTEE
                       </div>
                       <p className="text-[14px] text-amber-100 leading-relaxed">
-                        We strictly follow local Bar Council rules: We never use prohibited claims like 'best lawyer' or make false outcome guarantees. All website copy undergoes thorough review by your firm's legal counsel prior to launch.
+                        We strictly follow local Bar Council rules: We never use prohibited claims like &apos;best lawyer&apos; or make false outcome guarantees. All website copy undergoes thorough review by your firm&apos;s legal counsel prior to launch.
                       </p>
                     </div>
                   </div>
@@ -997,11 +997,11 @@ export default async function IndustryDetailPage({ params }: PageProps) {
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-[14px] text-amber-100">
                       <div className="p-3.5 rounded-xl bg-amber-900/60 border border-amber-700/60 space-y-1">
                         <div className="font-bold text-amber-300">Neighborhood SEO Landing Pages</div>
-                        <div>Dedicated high-ranking pages for specific areas ('Plots in DHA Multan', 'Flats in Gulberg Lahore').</div>
+                        <div>Dedicated high-ranking pages for specific areas (&apos;Plots in DHA Multan&apos;, &apos;Flats in Gulberg Lahore&apos;).</div>
                       </div>
                       <div className="p-3.5 rounded-xl bg-amber-900/60 border border-amber-700/60 space-y-1">
                         <div className="font-bold text-amber-300">Google Business Profile Optimization</div>
-                        <div>Top 3 Map Pack rank for 'real estate agent near me', 'architect in [city]', and housing society searches.</div>
+                        <div>Top 3 Map Pack rank for &apos;real estate agent near me&apos;, &apos;architect in [city]&apos;, and housing society searches.</div>
                       </div>
                     </div>
                   </div>
@@ -1102,7 +1102,7 @@ export default async function IndustryDetailPage({ params }: PageProps) {
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs text-teal-100">
                       <div className="p-3.5 rounded-xl bg-teal-900/60 border border-teal-700/60 space-y-1">
                         <div className="font-bold text-teal-300">Google Business Profile Optimization</div>
-                        <div>Top 3 Map Pack rank for 'dentist near me', 'skin specialist in [city]', and diagnostic lab queries.</div>
+                        <div>Top 3 Map Pack rank for &apos;dentist near me&apos;, &apos;skin specialist in [city]&apos;, and diagnostic lab queries.</div>
                       </div>
                       <div className="p-3.5 rounded-xl bg-teal-900/60 border border-teal-700/60 space-y-1">
                         <div className="font-bold text-teal-300">Healthcare Directory Citations</div>
@@ -1132,7 +1132,7 @@ export default async function IndustryDetailPage({ params }: PageProps) {
                       </div>
                       <div className="p-3.5 rounded-xl bg-slate-900 border border-slate-800 space-y-1">
                         <div className="font-bold text-cyan-300">Strict Medical Ethics Adherence</div>
-                        <div>Zero false cure claims, zero unearned promises ('best doctor'). All content verified by clinic doctors.</div>
+                        <div>Zero false cure claims, zero unearned promises (&apos;best doctor&apos;). All content verified by clinic doctors.</div>
                       </div>
                     </div>
 
@@ -1141,7 +1141,7 @@ export default async function IndustryDetailPage({ params }: PageProps) {
                         <span>🛡️</span> PRIVACY-FIRST & COMPLIANCE-READY DISCLAIMER
                       </div>
                       <p className="text-xs text-cyan-100 leading-relaxed">
-                        We build privacy-first, compliance-ready technical structures (TLS 1.3, AES-256, MFA, RBAC). Full operational compliance (e.g., HIPAA/local health laws) involves hosting, software tools, staff policies, and physical security, managed in partnership with your clinic's legal counsel.
+                        We build privacy-first, compliance-ready technical structures (TLS 1.3, AES-256, MFA, RBAC). Full operational compliance (e.g., HIPAA/local health laws) involves hosting, software tools, staff policies, and physical security, managed in partnership with your clinic&apos;s legal counsel.
                       </p>
                     </div>
                   </div>
@@ -1800,7 +1800,7 @@ export default async function IndustryDetailPage({ params }: PageProps) {
                         <span>✓</span> Strict Bar Council & Ethics Adherence
                       </h3>
                       <p className="text-[14px] text-zinc-600 leading-relaxed">
-                        Strict adherence to legal marketing ethics—zero prohibited claims like 'best lawyer' or false outcome guarantees.
+                        Strict adherence to legal marketing ethics—zero prohibited claims like &apos;best lawyer&apos; or false outcome guarantees.
                       </p>
                     </div>
                     <div className="p-6 rounded-2xl bg-zinc-50 border border-zinc-200/80 space-y-2">
@@ -1916,7 +1916,7 @@ export default async function IndustryDetailPage({ params }: PageProps) {
                         <span>✓</span> Strict Medical Ethics & Advertising Adherence
                       </h3>
                       <p className="text-[14px] text-zinc-600 leading-relaxed">
-                        Zero misleading cure promises ('100% cure', 'best doctor'). All medical content is reviewed by your clinic's medical team.
+                        Zero misleading cure promises (&apos;100% cure&apos;, &apos;best doctor&apos;). All medical content is reviewed by your clinic&apos;s medical team.
                       </p>
                     </div>
                     <div className="p-6 rounded-2xl bg-zinc-50 border border-zinc-200/80 space-y-2">

@@ -35,9 +35,6 @@ export const metadata: Metadata = {
   authors: [{ name: "M. Hafeez Khan", url: "https://mhkmarkedia.com" }],
   creator: "M. Hafeez Khan",
   publisher: "MHKMarkedia",
-  alternates: {
-    canonical: "https://mhkmarkedia.com",
-  },
   openGraph: {
     type: "website",
     locale: "en_US",
@@ -108,33 +105,55 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
               "@context": "https://schema.org",
-              "@type": "ProfessionalService",
-              "name": "MHKMarkedia",
-              "url": "https://mhkmarkedia.com",
-              "email": "info@mhkmarkedia.com",
-              "logo": "https://mhkmarkedia.com/images/ceo.webp",
-              "image": "https://mhkmarkedia.com/images/ceo.webp",
-              "description": "High-performance digital agency specializing in custom Web Development, Headless WordPress, Local SEO, and AI Search Engine Optimization (GEO).",
-              "address": {
-                "@type": "PostalAddress",
-                "streetAddress": "Al-Aziziyah",
-                "addressLocality": "Jeddah",
-                "postalCode": "23337",
-                "addressCountry": "SA",
-                "addressRegion": "Makkah Province"
-              },
-              "founder": {
-                "@type": "Person",
-                "name": "M. Hafeez Khan",
-                "jobTitle": "CEO & Lead Digital Architect",
-                "url": "https://mhkmarkedia.com/about"
-              },
-              "knowsAbout": [
-                "Full-Stack Web Development",
-                "Headless WordPress",
-                "Local SEO",
-                "Core Web Vitals Speed Optimization",
-                "Generative Engine Optimization (GEO)"
+              "@graph": [
+                {
+                  "@type": ["Organization", "ProfessionalService"],
+                  "@id": "https://mhkmarkedia.com/#organization",
+                  "name": "MHKMarkedia",
+                  "url": "https://mhkmarkedia.com",
+                  "email": "info@mhkmarkedia.com",
+                  "telephone": "+966532428200",
+                  "priceRange": "$$$",
+                  "logo": "https://mhkmarkedia.com/images/ceo.webp",
+                  "image": "https://mhkmarkedia.com/images/ceo.webp",
+                  "description": "High-performance digital agency specializing in custom Web Development, Headless WordPress, Local SEO, E-Commerce Growth, and AI Search Engine Optimization (GEO).",
+                  "address": {
+                    "@type": "PostalAddress",
+                    "streetAddress": "Al-Aziziyah",
+                    "addressLocality": "Jeddah",
+                    "postalCode": "23337",
+                    "addressCountry": "SA",
+                    "addressRegion": "Makkah Province"
+                  },
+                  "founder": {
+                    "@type": "Person",
+                    "name": "M. Hafeez Khan",
+                    "jobTitle": "CEO & Lead Digital Architect",
+                    "url": "https://mhkmarkedia.com/about",
+                    "sameAs": ["https://www.linkedin.com/in/hafeezkhan"]
+                  },
+                  "sameAs": [
+                    "https://www.linkedin.com/in/hafeezkhan",
+                    "https://twitter.com/mhkmarkedia"
+                  ],
+                  "knowsAbout": [
+                    "Full-Stack Web Development",
+                    "Headless WordPress",
+                    "Local SEO",
+                    "Core Web Vitals Speed Optimization",
+                    "Generative Engine Optimization (GEO)",
+                    "TikTok Shop & E-Commerce Growth"
+                  ]
+                },
+                {
+                  "@type": "WebSite",
+                  "@id": "https://mhkmarkedia.com/#website",
+                  "url": "https://mhkmarkedia.com",
+                  "name": "MHKMarkedia",
+                  "publisher": {
+                    "@id": "https://mhkmarkedia.com/#organization"
+                  }
+                }
               ]
             })
           }}

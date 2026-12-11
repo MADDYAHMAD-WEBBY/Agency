@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Contact CEO M. Hafeez Khan | Free Digital Consultation | MHKMarkedia",
+  title: "Contact CEO M. Hafeez Khan | Free Digital Consultation",
   description:
     "Schedule a direct consultation with CEO M. Hafeez Khan. Get custom web architecture recommendations, local SEO audit insights, and transparent upfront milestone pricing.",
   alternates: {
     canonical: "https://mhkmarkedia.com/contact",
   },
   openGraph: {
-    title: "Contact CEO M. Hafeez Khan | Free Digital Consultation | MHKMarkedia",
+    title: "Contact CEO M. Hafeez Khan | Free Digital Consultation",
     description:
       "Schedule a direct consultation with CEO M. Hafeez Khan. Get custom web architecture recommendations and transparent milestone pricing.",
     url: "https://mhkmarkedia.com/contact",

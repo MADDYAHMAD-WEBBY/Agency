@@ -211,7 +211,8 @@ export const COMPANY_DROPDOWN_ITEMS: DropdownSubItem[] = [
   },
 ];
 
-export default function Header({ navigationData }: HeaderProps) {
+export default function Header(_props: HeaderProps) {
+  void _props;
   const [isOpen, setIsOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<"services" | "industries" | "company" | null>(null);
   

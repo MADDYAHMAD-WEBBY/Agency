@@ -253,7 +253,6 @@ export function Globe({
           key={m.id}
           style={{
             position: "absolute",
-            // @ts-ignore CSS Anchor Positioning
             positionAnchor: `--cobe-${m.id}`,
             bottom: "anchor(top)",
             left: "anchor(center)",
@@ -271,7 +270,7 @@ export function Globe({
             opacity: `var(--cobe-visible-${m.id}, 0)`,
             filter: `blur(calc((1 - var(--cobe-visible-${m.id}, 0)) * 8px))`,
             transition: "opacity 0.8s, filter 0.8s",
-          }}
+          } as React.CSSProperties & { positionAnchor: string }}
         >
           {m.label}
           <span
@@ -293,7 +292,6 @@ export function Globe({
             key={a.id}
             style={{
               position: "absolute",
-              // @ts-ignore CSS Anchor Positioning
               positionAnchor: `--cobe-arc-${a.id}`,
               bottom: "anchor(top)",
               left: "anchor(center)",
@@ -312,7 +310,7 @@ export function Globe({
               opacity: `var(--cobe-visible-arc-${a.id}, 0)`,
               filter: `blur(calc((1 - var(--cobe-visible-arc-${a.id}, 0)) * 8px))`,
               transition: "opacity 0.8s, filter 0.8s",
-            }}
+            } as React.CSSProperties & { positionAnchor: string }}
           >
             {a.label}
             <span

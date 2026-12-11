@@ -8,7 +8,7 @@ import { BLOG_POSTS } from "@/lib/content-data";
 
 /* ─── SEO METADATA ─── */
 export const metadata: Metadata = {
-  title: "Growth Insights: Scale Web Sales & SEO Rank | MHKMarkedia",
+  title: "Growth Insights: Scale Web Sales & SEO Rank",
   description:
     "Discover proven growth strategies, high-speed web architecture insights, and local SEO tactics to dominate search rankings and scale your business sales.",
   keywords: [

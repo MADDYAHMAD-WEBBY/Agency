@@ -8,14 +8,14 @@ import SiteFooter from "@/components/ui/site-footer";
 import ConsultationCtaBanner from "@/components/ui/consultation-cta-banner";
 
 export const metadata: Metadata = {
-  title: "High-Performance Web, AI & SEO Engineering Services | MHKMarkedia",
+  title: "High-Performance Web, AI & SEO Engineering Services",
   description:
     "Explore custom Next.js web applications, sub-second Headless WordPress builds, AI workflow automations, and #1 Google Map Pack Local SEO services engineered by CEO M. Hafeez Khan.",
   alternates: {
     canonical: "https://mhkmarkedia.com/services",
   },
   openGraph: {
-    title: "High-Performance Web, AI & SEO Engineering Services | MHKMarkedia",
+    title: "High-Performance Web, AI & SEO Engineering Services",
     description:
       "Explore custom Next.js web applications, sub-second Headless WordPress builds, AI workflow automations, and #1 Google Map Pack Local SEO services.",
     url: "https://mhkmarkedia.com/services",

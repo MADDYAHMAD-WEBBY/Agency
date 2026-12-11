@@ -9,14 +9,14 @@ import { CASE_STUDIES } from "@/lib/content-data";
 import PlatformBadge from "@/components/ui/platform-badge";
 
 export const metadata: Metadata = {
-  title: "Featured Works & E-Commerce Case Studies | MHKMarkedia",
+  title: "Featured Works & E-Commerce Case Studies",
   description:
     "Explore our portfolio of Amazon FBA global expansions, Saudi Arabia marketplace launches, Headless Next.js e-commerce migrations, and high-converting FinTech web applications.",
   alternates: {
     canonical: "https://mhkmarkedia.com/works",
   },
   openGraph: {
-    title: "Featured Works & E-Commerce Case Studies | MHKMarkedia",
+    title: "Featured Works & E-Commerce Case Studies",
     description:
       "Explore real client results: $42.5K/mo Amazon FBA launches, SAR 185K/mo Saudi marketplace brands, 100/100 Core Web Vitals Next.js migrations, and FinTech cloud portals.",
     url: "https://mhkmarkedia.com/works",

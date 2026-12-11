@@ -5,10 +5,9 @@ export default function robots(): MetadataRoute.Robots {
     rules: [
       {
         userAgent: "*",
-        allow: "/",
+        allow: ["/", "/_next/static/"],
         disallow: [
           "/api/",
-          "/_next/",
           "/private/",
         ],
       },
@@ -21,7 +20,8 @@ export default function robots(): MetadataRoute.Robots {
           "ClaudeBot",
           "Applebot-Extended",
         ],
-        allow: "/",
+        allow: ["/", "/_next/static/"],
+        disallow: ["/api/", "/private/"],
       },
     ],
     sitemap: "https://mhkmarkedia.com/sitemap.xml",

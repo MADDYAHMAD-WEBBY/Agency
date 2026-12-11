@@ -41,7 +41,7 @@ import { VscCode } from "react-icons/vsc";
 
 interface SkillItem {
   name: string;
-  icon: any;
+  icon: React.ComponentType<{ className?: string; style?: React.CSSProperties }>;
   color: string;
 }
 

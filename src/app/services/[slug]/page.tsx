@@ -31,8 +31,8 @@ export async function generateMetadata({ params }: PageProps) {
   if (!service) return {};
 
   const cleanTitle = service.title.replace(/ Services$/i, "");
-  const rawTitle = `${cleanTitle} | MHKMarkedia`;
-  const title = rawTitle.length > 60 ? `${cleanTitle.slice(0, 44)} | MHKMarkedia` : rawTitle;
+  const shortTitle = cleanTitle.length > 46 ? cleanTitle.slice(0, 44).trim() : cleanTitle;
+  const fullTitle = `${shortTitle} | MHKMarkedia`;
 
   const rawDesc = service.description || service.tagline || "";
   let description = rawDesc;
@@ -46,13 +46,13 @@ export async function generateMetadata({ params }: PageProps) {
   }
 
   return {
-    title,
+    title: shortTitle,
     description,
     alternates: {
       canonical: `https://mhkmarkedia.com/services/${service.slug}`,
     },
     openGraph: {
-      title,
+      title: fullTitle,
       description,
       url: `https://mhkmarkedia.com/services/${service.slug}`,
       siteName: "MHKMarkedia",
@@ -68,7 +68,7 @@ export async function generateMetadata({ params }: PageProps) {
     },
     twitter: {
       card: "summary_large_image",
-      title,
+      title: fullTitle,
       description,
       images: [service.coverImage],
     },

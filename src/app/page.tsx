@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Header, { NavigationSection } from "@/components/ui/hero-01-utils/header";
 import AgencyHeroSection from "@/components/ui/hero-01";
 import LogoMarqueePreview from "@/components/ui/logo-marquee-demo";
@@ -37,57 +38,15 @@ const navigationData: NavigationSection[] = [
   },
 ];
 
-const homepageJsonLd = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": ["Organization", "ProfessionalService"],
-      "@id": "https://mhkmarkedia.com/#organization",
-      "name": "MHKMarkedia",
-      "url": "https://mhkmarkedia.com",
-      "logo": "https://mhkmarkedia.com/images/ceo.webp",
-      "image": "https://mhkmarkedia.com/images/ceo.webp",
-      "description": "Full-Stack Web Development, Headless Next.js, Headless WordPress & Local SEO Expert agency led by CEO M. Hafeez Khan with 16+ years experience.",
-      "founder": {
-        "@type": "Person",
-        "name": "M. Hafeez Khan",
-        "jobTitle": "CEO & Lead Digital Architect",
-        "sameAs": ["https://www.linkedin.com/in/hafeezkhan"]
-      },
-      "telephone": "+966532428200",
-      "priceRange": "$$$",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "Al-Aziziyah",
-        "addressLocality": "Jeddah",
-        "postalCode": "23337",
-        "addressCountry": "SA",
-        "addressRegion": "Makkah Province"
-      },
-      "sameAs": [
-        "https://www.linkedin.com/in/hafeezkhan",
-        "https://twitter.com/mhkmarkedia"
-      ]
-    },
-    {
-      "@type": "WebSite",
-      "@id": "https://mhkmarkedia.com/#website",
-      "url": "https://mhkmarkedia.com",
-      "name": "MHKMarkedia",
-      "publisher": {
-        "@id": "https://mhkmarkedia.com/#organization"
-      }
-    }
-  ]
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "https://mhkmarkedia.com",
+  },
 };
 
 export default function Home() {
   return (
     <div className="min-h-screen bg-white text-zinc-900 antialiased selection:bg-purple-600 selection:text-white relative">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(homepageJsonLd) }}
-      />
       <Header navigationData={navigationData} />
       <main className="w-full -mt-[68px] sm:-mt-[96px]">
         <AgencyHeroSection />

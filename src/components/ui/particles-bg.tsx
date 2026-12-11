@@ -2,22 +2,47 @@
 
 import { useEffect, useCallback } from "react";
 
+interface PJSInstance {
+  pJS: {
+    canvas: {
+      ctx: CanvasRenderingContext2D;
+      pxratio?: number;
+    };
+    interactivity: {
+      status: string | null;
+      mouse: {
+        pos_x: number | null;
+        pos_y: number | null;
+      };
+    };
+    fn: {
+      particlesDraw?: (...args: unknown[]) => void;
+      vendors: {
+        destroypJS: () => void;
+      };
+    };
+  };
+}
+
+interface ParticlesWindow extends Window {
+  pJSDom?: PJSInstance[];
+  particlesJS?: (tagId: string, params: Record<string, unknown>) => void;
+}
+
 export default function ParticlesComponent() {
   const initParticles = useCallback(() => {
+    const win = window as ParticlesWindow;
     // cleanup old canvas
     const oldCanvas = document.querySelector("#particles-js canvas");
     if (oldCanvas) oldCanvas.remove();
 
-    // @ts-ignore
-    if (window.pJSDom?.length > 0) {
-      // @ts-ignore
-      window.pJSDom.forEach((p) => {
+    if (win.pJSDom && win.pJSDom.length > 0) {
+      win.pJSDom.forEach((p) => {
         try {
           p.pJS.fn.vendors.destroypJS();
         } catch {}
       });
-      // @ts-ignore
-      window.pJSDom = [];
+      win.pJSDom = [];
     }
 
     const isMobile = typeof window !== "undefined" && window.innerWidth < 768;
@@ -29,10 +54,8 @@ export default function ParticlesComponent() {
       accent: "#7e22ce",    // Dark Purple Accent
     };
 
-    // @ts-ignore
-    if (typeof window.particlesJS === "function") {
-      // @ts-ignore
-      window.particlesJS("particles-js", {
+    if (typeof win.particlesJS === "function") {
+      win.particlesJS("particles-js", {
         particles: {
           number: { value: isMobile ? 55 : 140, density: { enable: true, value_area: 800 } },
           color: { value: colors.particles },
@@ -80,12 +103,11 @@ export default function ParticlesComponent() {
       });
 
       // Override canvas draw to render a glowing dot right at the line junction
-      // @ts-ignore
-      const pJS = window.pJSDom?.[0]?.pJS;
+      const pJS = win.pJSDom?.[0]?.pJS;
       if (pJS && pJS.fn && pJS.fn.particlesDraw) {
         const originalParticlesDraw = pJS.fn.particlesDraw;
-        pJS.fn.particlesDraw = function () {
-          originalParticlesDraw.apply(this, arguments);
+        pJS.fn.particlesDraw = function (...args: unknown[]) {
+          originalParticlesDraw.apply(this, args);
 
           if (
             pJS.interactivity.status === "mousemove" &&
@@ -128,10 +150,11 @@ export default function ParticlesComponent() {
 
   useEffect(() => {
     if (typeof window === "undefined") return;
+    const win = window as ParticlesWindow;
 
     let script = document.querySelector(
       'script[src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"]'
-    ) as HTMLScriptElement;
+    ) as HTMLScriptElement | null;
 
     const onScriptLoad = () => {
       initParticles();
@@ -145,7 +168,7 @@ export default function ParticlesComponent() {
       document.body.appendChild(script);
       script.onload = onScriptLoad;
     } else {
-      if ((window as any).particlesJS) {
+      if (win.particlesJS) {
         onScriptLoad();
       } else {
         script.addEventListener("load", onScriptLoad);
@@ -154,13 +177,11 @@ export default function ParticlesComponent() {
 
     // Global window mousemove listener for 100% reliable particle grab line junction tracking
     const handleMouseMove = (e: MouseEvent) => {
-      // @ts-ignore
-      if (window.pJSDom && window.pJSDom[0] && window.pJSDom[0].pJS) {
-        // @ts-ignore
-        const pJS = window.pJSDom[0].pJS;
+      if (win.pJSDom && win.pJSDom[0] && win.pJSDom[0].pJS) {
+        const pJS = win.pJSDom[0].pJS;
         const canvas = document.querySelector(
           "#particles-js canvas"
-        ) as HTMLCanvasElement;
+        ) as HTMLCanvasElement | null;
 
         if (pJS.interactivity && canvas) {
           const rect = canvas.getBoundingClientRect();
@@ -173,10 +194,8 @@ export default function ParticlesComponent() {
     };
 
     const handleMouseLeave = () => {
-      // @ts-ignore
-      if (window.pJSDom && window.pJSDom[0] && window.pJSDom[0].pJS) {
-        // @ts-ignore
-        const pJS = window.pJSDom[0].pJS;
+      if (win.pJSDom && win.pJSDom[0] && win.pJSDom[0].pJS) {
+        const pJS = win.pJSDom[0].pJS;
         if (pJS.interactivity) {
           pJS.interactivity.status = null;
           pJS.interactivity.mouse.pos_x = null;
@@ -197,12 +216,7 @@ export default function ParticlesComponent() {
   return (
     <div
       id="particles-js"
-      className={`
-        w-full h-full absolute inset-0
-        pointer-events-auto z-0
-        bg-gradient-to-tr from-[#faf5ff] via-[#f3e8ff] via-[#e9d5ff] to-[#ddd6fe]
-      `}
+      className="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-75"
     />
   );
 }
-

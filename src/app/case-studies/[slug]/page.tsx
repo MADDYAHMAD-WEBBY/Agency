@@ -1,5 +1,7 @@
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CASE_STUDIES } from "@/lib/content-data";
 import Header, { NavigationSection } from "@/components/ui/hero-01-utils/header";
@@ -25,20 +27,20 @@ export async function generateStaticParams() {
   }));
 }
 
-export async function generateMetadata({ params }: PageProps) {
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const cs = CASE_STUDIES.find((item) => item.slug === slug);
   if (!cs) return {};
 
   const titleMap: Record<string, string> = {
-    "cloudscale-lahore-headless-migration": "Scale Online Store Sales to $142K/Mo | MHKMarkedia",
-    "ksa-to-usa-uk-eu-amazon-fba-case-study": "Scale Amazon FBA Brand to $42.5K/Mo | MHKMarkedia",
-    "amazon-saudi-arabia-fba-launch-case-study": "Scale Brand on Amazon Saudi to SAR 185K/Mo | MHKMarkedia",
-    "noon-gulf-marketplace-brand-case-study": "Scale Gulf Brand on Noon to SAR 128.5K/Mo | MHKMarkedia",
-    "shopify-dtc-brand-building-case-study": "Scale Shopify DTC Store Sales to $68.5K/Mo | MHKMarkedia",
-    "etsy-handmade-crafts-global-case-study": "Scale Etsy Global Shop Sales to $14.8K/Mo | MHKMarkedia",
-    "tiktok-shop-video-sales-case-study": "Turn TikTok Short Videos into $84.5K/Mo Sales | MHK",
-    "fintech-cloud-portal-case-study": "Build $120M+ Wealth FinTech Client Portal | MHKMarkedia",
+    "cloudscale-lahore-headless-migration": "Scale Online Store Sales to $142K/Mo",
+    "ksa-to-usa-uk-eu-amazon-fba-case-study": "Scale Amazon FBA Brand to $42.5K/Mo",
+    "amazon-saudi-arabia-fba-launch-case-study": "Scale Brand on Amazon Saudi to SAR 185K/Mo",
+    "noon-gulf-marketplace-brand-case-study": "Scale Gulf Brand on Noon to SAR 128.5K/Mo",
+    "shopify-dtc-brand-building-case-study": "Scale Shopify DTC Store Sales to $68.5K/Mo",
+    "etsy-handmade-crafts-global-case-study": "Scale Etsy Global Shop Sales to $14.8K/Mo",
+    "tiktok-shop-video-sales-case-study": "TikTok Shop UK & US Growth: +364% 7-Day GMV Surge",
+    "fintech-cloud-portal-case-study": "Build $120M+ Wealth FinTech Client Portal",
   };
 
   const descMap: Record<string, string> = {
@@ -48,18 +50,39 @@ export async function generateMetadata({ params }: PageProps) {
     "noon-gulf-marketplace-brand-case-study": "Discover how we built a profitable Gulf brand on Noon.com scaling to SAR 128,500+/month in 8 months with high-margin Yellow Friday sales.",
     "shopify-dtc-brand-building-case-study": "See how we scaled a standalone direct-to-consumer store to $68,500+/month with 3.85% store conversion rates and high-ROI ad campaigns.",
     "etsy-handmade-crafts-global-case-study": "Learn how we took handmade Pakistani cultural crafts to global Etsy buyers, scaling shop sales to $14,800/month with 38.5% net profit margins.",
-    "tiktok-shop-video-sales-case-study": "Discover how we turned short viral videos into $84,500+/month in sales on TikTok Shop with creator affiliates and live shopping events.",
+    "tiktok-shop-video-sales-case-study": "See verified TikTok Shop UK Seller Centre results: +364.35% 7-day GMV surge (£845.77), +473.33% SKU orders, 0 negative reviews, and multi-market scaling.",
     "fintech-cloud-portal-case-study": "See how we engineered a bank-grade client portal handling $120M+ in wealth consultations while boosting prospect lead conversion to 14.2%.",
   };
 
-  const title = titleMap[slug] || `${cs.title.slice(0, 42)} | MHKMarkedia`;
+  const shortTitle = titleMap[slug] || cs.title.slice(0, 48);
+  const fullTitle = `${shortTitle} | MHKMarkedia`;
   const description = descMap[slug] || (cs.summary.length > 155 ? `${cs.summary.slice(0, 150).trim()}.` : cs.summary);
+  const canonicalUrl = `https://mhkmarkedia.com/case-studies/${cs.slug}`;
 
   return {
-    title,
+    title: shortTitle,
     description,
+    alternates: {
+      canonical: canonicalUrl,
+    },
     openGraph: {
-      title,
+      title: fullTitle,
+      description,
+      url: canonicalUrl,
+      siteName: "MHKMarkedia",
+      type: "article",
+      images: [
+        {
+          url: cs.coverImage,
+          width: 1200,
+          height: 630,
+          alt: cs.title,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: fullTitle,
       description,
       images: [cs.coverImage],
     },
@@ -82,7 +105,7 @@ export default async function CaseStudyDetailPage({ params }: PageProps) {
         "@id": `https://mhkmarkedia.com/case-studies/${cs.slug}#article`,
         "headline": cs.title,
         "description": cs.summary,
-        "image": cs.coverImage,
+        "image": cs.coverImage.startsWith("http") ? cs.coverImage : `https://mhkmarkedia.com${cs.coverImage}`,
         "author": {
           "@type": "Person",
           "name": "M. Hafeez Khan",
@@ -132,10 +155,13 @@ export default async function CaseStudyDetailPage({ params }: PageProps) {
         {/* Full-Height Right Side Blurred Cover Image Background (Under Header, InstaGhost Reference Style) */}
         <div className="absolute top-0 right-0 w-full sm:w-1/2 lg:w-[55%] h-[650px] sm:h-[780px] pointer-events-none select-none z-0 overflow-hidden">
           <div className="w-full h-full relative">
-            <img
+            <Image
               src={cs.coverImage}
               alt={`${cs.title} background cover image`}
-              className="w-full h-full object-cover object-top filter blur-[2px] opacity-45 sm:opacity-60 scale-105"
+              fill
+              sizes="(max-width: 640px) 100vw, 55vw"
+              className="object-cover object-top filter blur-[2px] opacity-45 sm:opacity-60 scale-105"
+              priority
             />
             {/* Smooth Edge Fade Gradients */}
             <div className="absolute inset-0 bg-gradient-to-r from-white via-white/50 to-transparent" />
@@ -194,10 +220,13 @@ export default async function CaseStudyDetailPage({ params }: PageProps) {
 
           {/* Large Hero Showcase Cover Image Container */}
           <div className="mt-10 sm:mt-14 w-full aspect-[16/9] rounded-2xl overflow-hidden border border-zinc-200 shadow-2xl bg-zinc-950 relative group">
-            <img
+            <Image
               src={cs.coverImage}
               alt={cs.title}
-              className="w-full h-full object-cover object-center group-hover:scale-103 transition-transform duration-700"
+              fill
+              sizes="(max-width: 1280px) 100vw, 1216px"
+              className="object-cover object-center group-hover:scale-103 transition-transform duration-700"
+              priority
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
 
@@ -515,6 +544,63 @@ export default async function CaseStudyDetailPage({ params }: PageProps) {
                     </div>
                   ))}
                 </div>
+
+                {/* Verified Live Seller Dashboard Results Proof */}
+                {cs.resultsImage && (
+                  <div className="mt-8 p-4 sm:p-6 rounded-3xl bg-gradient-to-br from-emerald-50/70 via-white to-purple-50/60 border border-emerald-200/80 shadow-md space-y-5">
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-100 border border-emerald-200 text-emerald-800 text-[11px] font-mono font-bold uppercase tracking-wider">
+                        <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                        Verified Live Seller Centre Proof
+                      </div>
+                      <span className="text-xs font-mono font-semibold text-zinc-500">
+                        Actual Dashboard Snapshot
+                      </span>
+                    </div>
+
+                    {cs.resultsHighlights && cs.resultsHighlights.length > 0 && (
+                      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+                        {cs.resultsHighlights.map((item) => (
+                          <div
+                            key={item.label}
+                            className="p-3.5 rounded-2xl bg-white border border-zinc-200/80 shadow-2xs"
+                          >
+                            <div className="text-[11px] font-mono font-semibold text-zinc-500 uppercase tracking-wider">
+                              {item.label}
+                            </div>
+                            <div className="mt-1 flex items-baseline gap-2 flex-wrap">
+                              <span className="text-lg sm:text-xl font-extrabold text-zinc-900 tracking-tight">
+                                {item.value}
+                              </span>
+                              {item.growth && (
+                                <span className="text-xs font-mono font-bold text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded-md">
+                                  ▲ {item.growth}
+                                </span>
+                              )}
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+
+                    <div className="relative w-full overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-lg">
+                      <Image
+                        src={cs.resultsImage}
+                        alt={cs.resultsImageAlt || `${cs.title} verified performance dashboard results`}
+                        width={1600}
+                        height={869}
+                        sizes="(max-width: 1280px) 100vw, 1180px"
+                        className="w-full h-auto object-contain"
+                      />
+                    </div>
+
+                    {cs.resultsImageCaption && (
+                      <p className="text-xs sm:text-sm text-zinc-600 font-medium leading-relaxed">
+                        {cs.resultsImageCaption}
+                      </p>
+                    )}
+                  </div>
+                )}
               </div>
             )}
 
@@ -600,12 +686,41 @@ export default async function CaseStudyDetailPage({ params }: PageProps) {
         </div>
 
         {/* Bottom Strategy Call Consultation Banner matching Homepage */}
-        <ConsultationCtaBanner
-          title="Want a Similar Result for Your Amazon Brand?"
-          subtitle="Book a free Amazon strategy call with CEO M. Hafeez Khan. We'll review your product idea, margins, and the best route to market."
-          buttonText="Book Free Strategy Call"
-          buttonHref="/contact?package=Amazon+FBA+Strategy+Call"
-        />
+        {(() => {
+          const isTikTok = cs.slug.includes("tiktok");
+          const isShopify = cs.slug.includes("shopify");
+          const isEtsy = cs.slug.includes("etsy");
+          const isNoon = cs.slug.includes("noon");
+          const isHeadless = cs.slug.includes("headless") || cs.slug.includes("cloudscale");
+          const isFintech = cs.slug.includes("fintech");
+
+          const ctaTitle = isTikTok
+            ? "Want Similar Breakout Results on TikTok Shop?"
+            : isShopify
+            ? "Want to Scale Your Shopify DTC Brand?"
+            : isEtsy
+            ? "Want to Scale Your Craft Brand on Etsy Globally?"
+            : isNoon
+            ? "Want to Launch & Scale Your Brand on Noon.com?"
+            : isHeadless
+            ? "Ready to Upgrade to Sub-Second Headless Commerce?"
+            : isFintech
+            ? "Ready to Engineer a High-Trust Enterprise Portal?"
+            : "Want a Similar Result for Your Amazon Brand?";
+
+          const ctaSubtitle = isTikTok
+            ? "Book a free TikTok Shop strategy call with CEO M. Hafeez Khan. We'll map out your UK/US seller setup, affiliate engine, and video conversion roadmap."
+            : "Book a free growth strategy call with CEO M. Hafeez Khan. We'll review your product, margins, and the fastest route to scalable revenue.";
+
+          return (
+            <ConsultationCtaBanner
+              title={ctaTitle}
+              subtitle={ctaSubtitle}
+              buttonText="Book Free Strategy Call"
+              buttonHref={`/contact?package=${encodeURIComponent(cs.title)}`}
+            />
+          );
+        })()}
       </main>
 
       <SiteFooter />
